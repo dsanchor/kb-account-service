@@ -1,0 +1,48 @@
+# Integraciones externas
+
+> Código analizado: `66ce3bd31cbef2549e64334ef5a2847de0778c0d` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
+
+## 1) Inventario de integraciones
+
+| Sistema | Tipo | Propósito | Modelo de autenticación | Criticidad | Evidencia |
+|---------|------|-----------|-------------------------|------------|-----------|
+| Clientes HTTP del servicio | API REST de entrada | Apertura, consulta y movimientos de cuentas | Ninguno. No hay dependencia de seguridad | Alta (es la única interfaz) | `api/AccountController.java:23-49`, `pom.xml:6-12` |
+| Base de datos H2 en fichero | Base de datos embebida | Persistencia de cuentas y movimientos | Usuario y contraseña no definidos en el fichero | Alta (única persistencia) | `src/main/resources/application.properties:3` |
+| APIs HTTP salientes | No encontradas | — | — | — | Búsqueda de `RestTemplate`, `WebClient`, `HttpClient` y `Feign` en `src/`: sin resultados |
+| Colas, mensajería, caché | No encontradas | — | — | — | `pom.xml:6-12`, búsqueda de `@Cacheable`, `@Async`, `@Scheduled` sin resultados |
+
+## 2) Almacenes de datos
+
+| Almacén | Rol | Capa de acceso | Riesgo clave | Evidencia |
+|---------|-----|----------------|--------------|-----------|
+| H2 en fichero `./data/account-service` | Cuentas (`bank_accounts`) y movimientos (`account_movements`) | `repository/AccountRepository.java`, `repository/MovementRepository.java` | Ruta relativa al directorio de trabajo; esquema con `ddl-auto=update`; sin copias de seguridad definidas [TODO] | `application.properties:3-4`, `domain/Account.java:14`, `domain/AccountMovement.java:13` |
+
+## 3) Secretos y credenciales
+
+- Fuentes de credenciales: ninguna definida. `application.properties` no declara usuario ni contraseña del datasource (`application.properties:3`).
+- Comprobación de credenciales codificadas: el único fichero de configuración tiene 5 líneas y ningún secreto (`application.properties:1-5`).
+- Rotación y ciclo de vida: [TODO] no aplica en el código actual; confirmar si el datasource cambiará a un servidor externo. [ASK USER]
+
+## 4) Fiabilidad y comportamiento ante fallos
+
+- Reintentos: ninguno implementado (no hay clientes salientes).
+- Timeouts: ninguno configurado.
+- Circuit breaker o fallback: ninguno.
+- Control de concurrencia: bloqueo pesimista al movimiento (`repository/AccountRepository.java:12-14`) y `@Version` en `Account` (`domain/Account.java:23`).
+- Conflictos de idempotencia: devuelven `409 CONFLICT` (`service/AccountService.java:47-50`).
+
+## 5) Observabilidad
+
+- Logs alrededor de llamadas externas: no aplica; no hay llamadas externas. Tampoco hay logs de aplicación (búsqueda de `Logger` sin resultados).
+- Métricas y trazas: no hay `spring-boot-starter-actuator` en `pom.xml:6-12`.
+- Huecos de visibilidad: sin logs de aplicación, sin métricas, sin endpoint de salud expuesto. [TODO] decidir si se requiere.
+
+## 6) Evidencia
+
+- `src/main/java/com/example/bank/account/api/AccountController.java`
+- `src/main/java/com/example/bank/account/repository/AccountRepository.java`
+- `src/main/java/com/example/bank/account/domain/Account.java`
+- `src/main/java/com/example/bank/account/domain/AccountMovement.java`
+- `src/main/java/com/example/bank/account/service/AccountService.java`
+- `src/main/resources/application.properties`
+- `pom.xml`
