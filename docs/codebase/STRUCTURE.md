@@ -1,6 +1,6 @@
 # Estructura del código
 
-> Código analizado: `0e9f2b6f5850386135f0bd510af4873a43a06905` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `dc33a57f4d855ff7e4aa904d3355f32289aefae` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
 >
 > Rutas de código relativas a `src/main/java/com/example/bank/account/` salvo indicación.
 
@@ -15,7 +15,7 @@
 | `.github/workflows/` | Workflow de generación de documentación. Es tooling, no parte del servicio | `generate-codebase-knowledge.md`, `generate-codebase-knowledge.lock.yml` |
 | `.github/workflows/publish-codebase-docs.yml` | Publica en Azure Blob cinco documentos de `docs/codebase/` (ARCHITECTURE, CONVENTIONS, INTEGRATIONS, STACK, STRUCTURE) y `docs/graph/RELATIONSHIPS.md`. Se dispara con push a `main` que toque `docs/codebase/**` o `docs/graph/**`, o manualmente. No publica TESTING ni CONCERNS. Es tooling | `publish-codebase-docs.yml:3-9`, `publish-codebase-docs.yml:58-64` |
 | `.github/aw/actions-lock.json` | Pines SHA de las acciones usadas por el workflow | `git ls-files` |
-| `.github/skills/acquire-codebase-knowledge/` | Skill instalado para esta ejecución. Aparece como no rastreado en `git status` | `git status --short` |
+| `.github/skills/` | Skills `acquire-codebase-knowledge` y `map-repository-relationships` instalados para esta ejecución. Aparecen como no rastreados en `git status` | `git status --short` |
 | `.gitattributes` | Marca `*.lock.yml` como `linguist-generated=true` | `.gitattributes` |
 | `docs/codebase/` | Destino de los siete documentos de conocimiento | Pre-steps del workflow |
 | No presentes | `README.md`, `.gitignore`, `mvnw`, `Dockerfile`, configuración de lint | `git ls-files` |

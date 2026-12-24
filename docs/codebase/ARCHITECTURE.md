@@ -1,6 +1,6 @@
 # Arquitectura
 
-> Código analizado: `0e9f2b6f5850386135f0bd510af4873a43a06905` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `dc33a57f4d855ff7e4aa904d3355f32289aefae` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
 >
 > Rutas de código relativas a `src/main/java/com/example/bank/account/` salvo indicación.
 
