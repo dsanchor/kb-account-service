@@ -1,6 +1,6 @@
 # Stack tecnológico
 
-> Código analizado: `66ce3bd31cbef2549e64334ef5a2847de0778c0d` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `0e9f2b6f5850386135f0bd510af4873a43a06905` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
 >
 > Rutas de código relativas a `src/main/java/com/example/bank/account/` salvo indicación.
 
@@ -9,7 +9,7 @@
 | Área | Valor | Evidencia |
 |------|-------|-----------|
 | Lenguaje principal | Java | `pom.xml:5` |
-| Runtime + versión | Java 17 declarado en `java.version`. Versión de ejecución real: [TODO] (Maven no pudo ejecutarse en esta sesión) | `pom.xml:5` |
+| Runtime + versión | Java 17 declarado en `java.version`. Versión de ejecución real: [TODO] (Maven no se ejecutó en esta sesión) | `pom.xml:5` |
 | Framework base | Spring Boot 3.4.3 (`spring-boot-starter-parent`) | `pom.xml:3` |
 | Gestor de dependencias | Maven. No hay wrapper `mvnw` versionado | `pom.xml`, `git ls-files` |
 | Sistema de build | Maven con `spring-boot-maven-plugin` | `pom.xml:13` |
@@ -35,7 +35,7 @@ Las versiones no se fijan en `pom.xml`; las gestiona el BOM de `spring-boot-star
 
 ## 4) Comandos clave
 
-Derivados de `pom.xml`. **No ejecutados** en esta sesión (permiso denegado por el entorno). [TODO] verificar.
+Derivados de `pom.xml`. **No ejecutados** en esta sesión: Maven no está entre los comandos permitidos del workflow. [TODO] verificar.
 
 ```bash
 # instalación: [TODO] no hay script; Maven resuelve dependencias en el primer build

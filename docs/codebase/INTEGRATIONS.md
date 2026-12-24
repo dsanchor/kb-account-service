@@ -1,6 +1,6 @@
 # Integraciones externas
 
-> Código analizado: `66ce3bd31cbef2549e64334ef5a2847de0778c0d` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `0e9f2b6f5850386135f0bd510af4873a43a06905` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
 
 ## 1) Inventario de integraciones
 
@@ -8,6 +8,7 @@
 |---------|------|-----------|-------------------------|------------|-----------|
 | Clientes HTTP del servicio | API REST de entrada | Apertura, consulta y movimientos de cuentas | Ninguno. No hay dependencia de seguridad | Alta (es la única interfaz) | `api/AccountController.java:23-49`, `pom.xml:6-12` |
 | Base de datos H2 en fichero | Base de datos embebida | Persistencia de cuentas y movimientos | Usuario y contraseña no definidos en el fichero | Alta (única persistencia) | `src/main/resources/application.properties:3` |
+| Azure Blob Storage (solo CI) | Almacenamiento de objetos, desde GitHub Actions, no desde el servicio | Publicar los documentos de `docs/codebase/` y `docs/graph/RELATIONSHIPS.md` | OIDC con `azure/login@v2`; nombres de cuenta en variables del repositorio | Baja para el servicio (fuera de runtime) | `.github/workflows/publish-codebase-docs.yml:14,29-33,44-48,58,121` |
 | APIs HTTP salientes | No encontradas | — | — | — | Búsqueda de `RestTemplate`, `WebClient`, `HttpClient` y `Feign` en `src/`: sin resultados |
 | Colas, mensajería, caché | No encontradas | — | — | — | `pom.xml:6-12`, búsqueda de `@Cacheable`, `@Async`, `@Scheduled` sin resultados |
 
@@ -19,9 +20,10 @@
 
 ## 3) Secretos y credenciales
 
-- Fuentes de credenciales: ninguna definida. `application.properties` no declara usuario ni contraseña del datasource (`application.properties:3`).
+- Fuentes de credenciales: ninguna definida para el servicio. `application.properties` no declara usuario ni contraseña del datasource (`application.properties:3`).
+- Workflow de publicación: sin secretos. Usa OIDC (`id-token: write`, `publish-codebase-docs.yml:14`) y variables del repositorio (`publish-codebase-docs.yml:29-33`).
 - Comprobación de credenciales codificadas: el único fichero de configuración tiene 5 líneas y ningún secreto (`application.properties:1-5`).
-- Rotación y ciclo de vida: [TODO] no aplica en el código actual; confirmar si el datasource cambiará a un servidor externo. [ASK USER]
+- Rotación y ciclo de vida: [TODO] no aplica en el código actual; confirmar si el datasource cambiará a un servidor externo. [ASK USER] 8 (ver `CONCERNS.md`).
 
 ## 4) Fiabilidad y comportamiento ante fallos
 
