@@ -1,6 +1,6 @@
 # Convenciones de código
 
-> Código analizado: `66ce3bd31cbef2549e64334ef5a2847de0778c0d` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `0e9f2b6f5850386135f0bd510af4873a43a06905` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
 >
 > Rutas de código relativas a `src/main/java/com/example/bank/account/` salvo indicación.
 

@@ -1,6 +1,6 @@
 # Arquitectura
 
-> Código analizado: `66ce3bd31cbef2549e64334ef5a2847de0778c0d` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
+> Código analizado: `0e9f2b6f5850386135f0bd510af4873a43a06905` · Skill: `0205208ddd355a41ddf4936838748f74047f08fa`
 >
 > Rutas de código relativas a `src/main/java/com/example/bank/account/` salvo indicación.
 
@@ -17,7 +17,7 @@
 - Restricciones principales:
   1. Las transacciones las gestiona Spring en la capa de servicio (`service/AccountService.java:22,28,33,39`).
   2. Concurrencia por bloqueo pesimista en la consulta de cuenta para movimientos (`repository/AccountRepository.java:12-14`).
-  3. Sin relaciones JPA entre entidades: `AccountMovement` guarda `accountId` como texto (`domain/AccountMovement.java:17`). Las entidades no tienen asociaciones perezosas; `spring.jpa.open-in-view=false` está definido en `application.properties:5`.
+  3. Sin relaciones JPA entre entidades: no hay `@OneToMany`, `@ManyToOne` ni equivalentes en `domain/`; `AccountMovement` guarda `accountId` como texto (`domain/AccountMovement.java:17`). `spring.jpa.open-in-view=false` está definido en `application.properties:5`.
 
 ## 2) Flujo del sistema
 
@@ -42,7 +42,7 @@ Apertura de cuenta: `POST /api/v1/accounts` (`api/AccountController.java:37-41`)
 |------|-------|-------------|-----------|
 | `api` | Rutas, DTO de petición, código 201 en apertura | No contiene reglas de saldo | `api/AccountController.java:23-49` |
 | `service` | Transacciones, existencia de cuenta, idempotencia, comprobación de titular, traducción de errores a HTTP | Importa tipos HTTP (`HttpStatus`, `ResponseStatusException`) | `service/AccountService.java:9,12,24-59` |
-| `domain` | Estado (`Status`), saldo, regla de saldo no negativo, creación de movimiento | Sin dependencias de Spring | `domain/Account.java:31-36`, `domain/AccountMovement.java:25-28` |
+| `domain` | Estado (`Status`), saldo, regla de saldo no negativo, creación de movimiento | Sin dependencias de Spring; usa anotaciones `jakarta.persistence` | `domain/Account.java:31-36`, `domain/AccountMovement.java:25-28` |
 | `repository` | Consultas Spring Data y bloqueo pesimista | Sin lógica de negocio | `repository/AccountRepository.java:11-14`, `repository/MovementRepository.java:7-8` |
 
 ## 4) Patrones reutilizados
